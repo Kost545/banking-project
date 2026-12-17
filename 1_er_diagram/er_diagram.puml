@@ -1,0 +1,81 @@
+@startuml
+' Сущности справочников
+entity "Типы продуктов" as product_types {
+  * product_type_id : INTEGER
+  --
+  product_type_name : VARCHAR(50)
+  description : TEXT
+}
+
+entity "Типы операций" as operation_types {
+  * operation_type_id : INTEGER
+  --
+  operation_type_name : VARCHAR(50)
+  description : TEXT
+}
+
+entity "Валюты" as currencies {
+  * currency_id : INTEGER
+  --
+  currency_code : VARCHAR(3)
+  currency_name : VARCHAR(50)
+}
+
+' Основные сущности
+entity "Клиенты" as clients {
+  * client_id : INTEGER
+  --
+  last_name : VARCHAR(100)
+  first_name : VARCHAR(100)
+  middle_name : VARCHAR(100)
+  birth_date : DATE
+  passport_series : VARCHAR(4)
+  passport_number : VARCHAR(6)
+  phone : VARCHAR(20)
+  email : VARCHAR(100)
+  created_at : TIMESTAMP
+}
+
+entity "Счета" as accounts {
+  * account_id : INTEGER
+  --
+  # client_id : INTEGER
+  # product_type_id : INTEGER
+  # currency_id : INTEGER
+  account_number : VARCHAR(20)
+  open_date : DATE
+  close_date : DATE
+  is_active : BOOLEAN
+}
+
+entity "Процентные ставки" as interest_rates {
+  * rate_id : INTEGER
+  --
+  # product_type_id : INTEGER
+  rate_value : DECIMAL(5,2)
+  start_date : DATE
+  end_date : DATE
+  is_active : BOOLEAN
+}
+
+entity "Операции" as operations {
+  * operation_id : INTEGER
+  --
+  # account_id : INTEGER
+  # operation_type_id : INTEGER
+  operation_date : TIMESTAMP
+  amount : DECIMAL(15,2)
+  description : TEXT
+}
+
+' Связи
+clients ||..o{ accounts : has
+product_types ||..o{ accounts : defines
+currencies ||..o{ accounts : uses
+
+product_types ||..o{ interest_rates : has
+
+accounts ||..o{ operations : has
+operation_types ||..o{ operations : defines
+
+@enduml
